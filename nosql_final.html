@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>עבודה - איסוף ביג דאטה (Bright Data)</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #111;
+            --muted: #555;
+            --card: #f6f7f9;
+            --line: #e5e7eb;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.55;
+        }
+
+        header {
+            padding: 18px 16px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        nav {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #0b57d0;
+            background: var(--card);
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+        }
+
+        main {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 18px 16px 40px;
+        }
+
+        section {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 14px;
+            margin: 12px 0;
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+
+        h3 {
+            margin: 12px 0 8px;
+            font-size: 16px;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        ul {
+            margin: 8px 0 8px 0;
+            padding-right: 18px;
+        }
+
+        .small {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .box {
+            background: #fff;
+            border: 1px dashed var(--line);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 860px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        code, pre {
+            direction: ltr;
+            text-align: left;
+        }
+
+        pre {
+            background: #0b1020;
+            color: #e6edf3;
+            padding: 12px;
+            border-radius: 12px;
+            overflow: auto;
+        }
+
+        footer {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .imgWrap {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .imgWrap img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <h1>איסוף ביג דאטה - Bright Data ונתוני מסחר אלקטרוני</h1>
+    <nav>
+        <a href="#a">א - הכתבה</a>
+        <a href="#b">ב - הנתונים</a>
+        <a href="#c">ג - בסיסי נתונים</a>
+        <a href="#d">ד - בחירה</a>
+        <a href="#e">ה - הגדלה</a>
+    </nav>
+</header>
+
+<main>
+    <section id="a">
+        <h2>א. הכתבה שנבחרה ולמה זה ביג דאטה</h2>
+        <p>
+            קישור לכתבה:
+            <a href="https://www.calcalist.co.il/calcalistech/article/rypiyipxj" target="_blank" rel="noreferrer">
+                כלכליסט - Bright Data ורכישת סטארטאפ לניתוח נתוני אי קומרס
+            </a>
+        </p>
+        <p>
+            הכתבה מתארת את חברת Bright Data שמפתחת טכנולוגיות לאיסוף מידע גלוי מהאינטרנט והנגשה שלו ללקוחות,
+            כולל רכישה של סטארטאפ שמנתח נתוני מסחר אלקטרוני.
+        </p>
+        <ul>
+            <li><b>נפח</b> - איסוף נתונים ממספר עצום של דפי מוצר ואתרים.</li>
+            <li><b>מהירות</b> - מחירים וזמינות משתנים בתדירות גבוהה ונדרש איסוף חוזר.</li>
+            <li><b>מגוון</b> - נתונים חצי מובנים ולא מובנים (HTML, טקסט, תמונות, מפרטים) שמומרצים למבנה אחיד.</li>
+        </ul>
+        <p class="small">מכאן שמדובר בנתונים גדולים, מהירים ומגוונים שמתאימים להגדרה של ביג דאטה.</p>
+    </section>
+
+    <section id="b">
+        <h2>ב. תיאור הנתונים הנאספים</h2>
+        <ul>
+            <li><b>פרטי מוצר</b>: שם, מותג, דגם, SKU/מק"ט, תיאור, קטגוריה, מאפיינים (צבע, נפח, גודל).</li>
+            <li><b>מחיר ומבצעים</b>: מחיר רגיל, מחיר מבצע, קופונים, תנאים ותוקף.</li>
+            <li><b>זמינות ומלאי</b>: במלאי או לא, זמינות לפי אזור, זמן אספקה.</li>
+            <li><b>נתוני מקור</b>: מזהה קמעונאי, דומיין, URL, שפה ומטבע.</li>
+            <li><b>זמן ותיעוד איסוף</b>: timestamp, מזהה ריצה ואיכות נתון.</li>
+        </ul>
+    </section>
+
+    <section id="c">
+        <h2>ג. איך לשמור את הנתונים ב-RDBMS וב-NoSQL</h2>
+
+        <div>
+            <div>
+                <h3>RDBMS</h3>
+<div class="imgWrap">
+  <img
+    src="https://i.imgur.com/hrDrFs4.jpeg"
+    alt="שרטוט RDBMS"
+    referrerpolicy="no-referrer"
+    onerror="this.insertAdjacentHTML('afterend','<p style=&quot;color:red;font-weight:bold&quot;>התמונה לא נטענה: כנראה חסימה של i.imgur.com (רשת/תוסף)</p>')"
+  >
+</div>
+
+
+               <p>
+                    מודל טבלאי עם קשרים: products שומר קטלוג מוצרים, retailers ו-web_pages מייצגות מקורות,
+                    ו-price_snapshots שומרת היסטוריית מחירים וזמינות לאורך זמן.
+                </p>
+            </div>
+
+            <div>
+                <h3>Key-Value DB</h3>
+ <img
+  src="https://i.imgur.com/ZUQLQ4m.jpeg"
+  alt="שרטוט key value db"
+  referrerpolicy="no-referrer"
+  onerror="this.insertAdjacentHTML('afterend','<p style=&quot;color:red;font-weight:bold&quot;>התמונה לא נטענה: כנראה חסימה של i.imgur.com (רשת/תוסף)</p>')"                <p>
+                   <br>
+
+    כל תצפית נשמרת כערך אחד לפי מפתח ייחודי (מוצר, קמעונאי וזמן).
+                    שליפה מהירה לפי מפתח, פחות מתאים לשאילתות מורכבות וקשרים.
+                </p>
+            </div>
+
+            <div>
+                <h3>Column DB</h3>
+<img
+  src="https://i.imgur.com/Xx2XDHZ.jpeg"
+  alt="Column DB שרטוט "
+  referrerpolicy="no-referrer"
+  onerror="this.insertAdjacentHTML('afterend','<p style=&quot;color:red;font-weight:bold&quot;>התמונה לא נטענה: כנראה חסימה של i.imgur.com (רשת/תוסף)</p>')"
+>
+<br>
+                <p>
+                    הנתונים נשמרים במחיצות לפי מפתח משותף (למשל מוצר וקמעונאי).
+                    בתוך כל מחיצה הרשומות מסודרות לפי זמן, מתאים במיוחד ל-Time Series בהיקף גדול.
+                </p>
+            </div>
+
+            <div>
+                <h3>Document DB</h3>
+<img
+  src="https://i.imgur.com/JwPNU5R.jpeg"
+  alt="שרטוט Document"
+  referrerpolicy="no-referrer"
+  onerror="this.insertAdjacentHTML('afterend','<p style=&quot;color:red;font-weight:bold&quot;>התמונה לא נטענה: כנראה חסימה של i.imgur.com (רשת/תוסף)</p>')"
+>
+                <br>
+                <p>
+                    כל מסמך מייצג ישות מלאה (למשל מוצר) ויכול לכלול גם מקורות והיסטוריית מחירים.
+                    סכימה גמישה שמתאימה לנתונים לא אחידים שמגיעים מהאינטרנט.
+                </p>
+            </div>
+
+            <div>
+                <h3>Graph DB</h3>
+<img
+  src="https://i.imgur.com/q7l22Vt.jpeg"
+  alt="שרטוט Graph" width=" 400" height="400"
+  referrerpolicy="no-referrer"
+  onerror="this.insertAdjacentHTML('afterend','<p style=&quot;color:red;font-weight:bold&quot;>התמונה לא נטענה: כנראה חסימה של i.imgur.com (רשת/תוסף)</p>')"
+>
+                <br>
+                <p>
+                    הנתונים מיוצגים כצמתים וקשרים (מוצר, קמעונאי, דף, תצפית).
+                    מתאים לניתוח קשרים מורכבים והשוואות בין מקורות.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="d">
+        <h2>ד. בחירת בסיס נתונים</h2>
+        <p>
+            נבחר Column DB כמסד עיקרי לנתוני תצפיות מחיר וזמינות לאורך זמן,
+            כי יש הרבה כתיבות בתדירות גבוהה, והמבנה של מחיצות לפי מוצר וקמעונאי עם סדר זמן
+            נותן ביצועים טובים לשאילתות זמן ומאפשר התרחבות.
+        </p>
+    </section>
+
+    <section id="e">
+        <h2>ה. במקרה והאיסוף נעשה איטי - אפשרות הגדלה</h2>
+        <p>
+            נבחר בהגדלה אופקית (Scale out) - הוספת נודים וחלוקה למחיצות.
+            איסוף הוא תהליך מקבילי טבעי (חלוקה לפי אתרים או קטגוריות),
+            וב-Column DB התפזרות הנתונים בין מחיצות מגדילה גם כתיבה וגם קריאה.
+        </p>
+    </section>
+</main>
+</body>
+</html>
